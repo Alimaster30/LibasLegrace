@@ -1,50 +1,221 @@
 .checkout-page {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 0 auto;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 50px 40px 80px;
+}
+
+.checkout-page h1 {
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #111;
+}
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 60px;
+  align-items: start;
+}
+
+/* Checkout Form */
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.checkout-form h2 {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #111;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #111;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.checkout-form .form-group {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.checkout-form label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #999;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.checkout-form input,
+.checkout-form textarea,
+.checkout-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  box-sizing: border-box;
+  font-size: 13px;
+  color: #333;
+  background: #fff;
+  transition: border-color 0.3s;
+  font-family: inherit;
+}
+
+.checkout-form input:focus,
+.checkout-form textarea:focus,
+.checkout-form select:focus {
+  outline: none;
+  border-color: #111;
+}
+
+.checkout-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.checkout-form button[type="submit"] {
+  padding: 14px 30px;
+  background: #111;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+.checkout-form button[type="submit"]:hover {
+  background: #333;
+}
+
+/* Order Summary */
+.order-summary {
+  background: #fafafa;
+  padding: 30px;
+  position: sticky;
+  top: 100px;
+}
+
+.order-summary h2 {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #111;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.order-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  gap: 12px;
+}
+
+.order-item-img {
+  width: 50px;
+  height: 65px;
+  object-fit: cover;
+}
+
+.order-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.order-item-name {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #333;
+}
+
+.order-item-qty {
+  color: #999;
+  font-size: 12px;
+}
+
+.order-item-price {
+  font-size: 13px;
+  color: #111;
+  min-width: 70px;
+  text-align: right;
+}
+
+.order-totals {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #ddd;
+}
+
+.order-totals-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.order-grand-total {
+  border-top: 1px solid #111;
+  margin-top: 10px;
+  padding-top: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #111;
+  letter-spacing: 1px;
+}
+
+.empty-order {
+  color: #999;
+  font-size: 13px;
+  text-align: center;
+  padding: 30px 0;
+}
+
+@media (max-width: 768px) {
+  .checkout-page {
+    padding: 30px 15px 50px;
   }
 
-  .checkout-page h1{
-    margin-bottom: 15px;
-    font-family: 'Arial Narrow', Arial, sans-serif;
-    font-weight: 800px;
+  .checkout-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
   }
-  .checkout-form {
-    display: flex;
-    flex-direction: column;
-    max-width: 500px;
-    margin-top: 20px;
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
-  
-  .form-group {
-    margin-bottom: 20px;
-    width: 400px;
+
+  .order-summary {
+    position: static;
   }
-  
-  label {
-    font-weight: bold;
-  }
-  
-  input,
-  textarea,
-  select {
-    width: 400px;
-    padding: 8px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-  }
-  
-  button {
-    padding: 10px 20px;
-    background-color: #4caf50;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-  }
-  
-  button:hover {
-    background-color: #45a049;
-  }
-  
+}

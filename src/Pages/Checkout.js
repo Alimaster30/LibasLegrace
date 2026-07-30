@@ -4,9 +4,9 @@ import Footer from "../components/Footer/Footer";
 import CheckoutPage from "../components/Checkout/Checkout";
 const Checkout = () => {
   return (
-    <div>
+    <div className="page-wrapper">
       <Header />
-      <CheckoutPage />
+      <div className="page-content"><CheckoutPage /></div>
       <Footer />
     </div>
   );

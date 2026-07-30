@@ -5,9 +5,9 @@ import Login from "../components/login/Login";
 
 const Loginpage = () => {
   return (
-    <div>
+    <div className="page-wrapper">
       <Header />
-      <Login />
+      <div className="page-content"><Login /></div>
       <Footer />
     </div>
   );

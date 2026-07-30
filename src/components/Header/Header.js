@@ -1,64 +1,69 @@
-import React from "react";
+import React, { useState, useContext } from "react";
 import "./Style.css";
 import Head from "./Head";
 import { Link } from "react-router-dom";
-import "react-responsive-carousel/lib/styles/carousel.min.css";
-
+import { AppContext } from "../Products/AppContext";
 const Header = () => {
+  const { cartCount } = useContext(AppContext);
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const logoStyle = {
-    fontFamily: "'Cookie', cursive",
-    fontWeight: "bold",
-    fontSize: "30px",
-    color: "#333",
-    textDecoration: 'none',
+    fontWeight: "300",
+    fontSize: "22px",
+    letterSpacing: "4px",
+    textTransform: "uppercase",
+    color: "#111",
+    textDecoration: "none",
   };
 
   const accentStyle = {
-    fontFamily: "'Cookie', cursive",
-    fontWeight: "bold",
-    fontSize: "30px",
-    color: "#912e2e",
+    fontWeight: "300",
+    color: "#111",
   };
+
+  const toggleMenu = () => setMenuOpen(!menuOpen);
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <>
       <Head />
       <header>
-        <div className="container">
-          <div>
-            <a href="/" style={logoStyle}>
+        <div className="header-container">
+          <div className="logo">
+            <Link to="/" style={logoStyle}>
               libas<span style={accentStyle}>lé</span>grace
-            </a>
+            </Link>
           </div>
-          <nav>
+
+          <button
+            className={`hamburger ${menuOpen ? "active" : ""}`}
+            onClick={toggleMenu}
+            aria-label="Toggle menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <nav className={menuOpen ? "nav-open" : ""}>
             <ul>
-              <li>
-                <Link to="/">HOME</Link>
+              <li><Link to="/" onClick={closeMenu}>HOME</Link></li>
+              <li><Link to="/abayapage" onClick={closeMenu}>ABAYAS</Link></li>
+              <li><Link to="/hijabs" onClick={closeMenu}>HIJABS</Link></li>
+              <li><Link to="/accessories" onClick={closeMenu}>ACCESSORIES</Link></li>
+              <li><Link to="/aboutus" onClick={closeMenu}>ABOUT</Link></li>
+              <li><Link to="/contactus" onClick={closeMenu}>CONTACT</Link></li>
+              <li className="cart-icon">
+                <Link to="/cart" onClick={closeMenu}>
+                  <i className="fa fa-shopping-cart"></i>
+                  {cartCount > 0 && (
+                    <span className="cart-badge">{cartCount}</span>
+                  )}
+                </Link>
               </li>
-              <li>
-                <Link to="/abayapage">ABAYAS</Link>
-              </li>
-              <li>
-                <Link to="/hijabs">HIJABS</Link>
-              </li>
-              <li>
-                <Link to="/accessories">ACCESSORIES</Link>
-              </li>
-              <li>
-                <Link to="/aboutus">ABOUT</Link>
-              </li>
-              <li>
-                <Link to="/contactus">CONTACT</Link>
-              </li>
-              <li>
-                <Link to="/checkout">CHECKOUT</Link>
-              </li>
-              {/* <li className="cart-icon">
-                <Link to="/cart"> <i className="fa fa-shopping-cart"></i> </Link>
-              </li> */}
               <li className="user-icon">
-                <Link to="/login">
-                  <i className="fa fa-user"></i>LOGIN
+                <Link to="/login" onClick={closeMenu}>
+                  <i className="fa fa-user"></i> LOGIN
                 </Link>
               </li>
             </ul>

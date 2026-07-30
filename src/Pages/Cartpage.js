@@ -5,9 +5,9 @@ import Footer from "../components/Footer/Footer";
 
 const Cartpage = () => {
   return (
-<div>
+<div className="page-wrapper">
   <Header />
-  <Cart/>
+  <div className="page-content"><Cart/></div>
   <Footer />
 </div>
   );

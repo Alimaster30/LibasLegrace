@@ -1,0 +1,256 @@
+/* ===== GLOBAL ANIMATIONS ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* ===== SMOOTH TRANSITIONS ===== */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ===== PAGE TRANSITIONS ===== */
+.page-content {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* ===== BUTTON MICRO-INTERACTIONS ===== */
+button, .btn, a[class*="btn"] {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+button:active, .btn:active {
+  transform: scale(0.98);
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== INPUT FOCUS ANIMATIONS ===== */
+input, textarea, select {
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== CARD HOVER EFFECTS ===== */
+.shoe-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shoe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== STAGGERED ANIMATIONS ===== */
+.shoe-card {
+  animation: fadeInUp 0.5s ease-out backwards;
+}
+
+.shoe-card:nth-child(1) { animation-delay: 0.05s; }
+.shoe-card:nth-child(2) { animation-delay: 0.1s; }
+.shoe-card:nth-child(3) { animation-delay: 0.15s; }
+.shoe-card:nth-child(4) { animation-delay: 0.2s; }
+.shoe-card:nth-child(5) { animation-delay: 0.25s; }
+.shoe-card:nth-child(6) { animation-delay: 0.3s; }
+.shoe-card:nth-child(7) { animation-delay: 0.35s; }
+.shoe-card:nth-child(8) { animation-delay: 0.4s; }
+
+/* ===== MODAL ANIMATIONS ===== */
+.product-details-overlay {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.product-details-container {
+  animation: scaleIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== CART ANIMATIONS ===== */
+.cart-table tr {
+  animation: fadeInUp 0.4s ease-out backwards;
+}
+
+.cart-table tr:nth-child(1) { animation-delay: 0.1s; }
+.cart-table tr:nth-child(2) { animation-delay: 0.15s; }
+.cart-table tr:nth-child(3) { animation-delay: 0.2s; }
+.cart-table tr:nth-child(4) { animation-delay: 0.25s; }
+
+/* ===== QUANTITY BUTTON ANIMATIONS ===== */
+.cart-qty-controls button {
+  transition: all 0.2s ease;
+}
+
+.cart-qty-controls button:active {
+  transform: scale(0.9);
+}
+
+/* ===== LINK HOVER EFFECTS ===== */
+a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.category-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: #111;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.category-nav a:hover::after,
+.category-nav a.active::after {
+  width: 80%;
+}
+
+/* ===== IMAGE ZOOM ON HOVER ===== */
+.card-image-wrapper {
+  overflow: hidden;
+}
+
+.card-image-wrapper img {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shoe-card:hover .card-image-wrapper img {
+  transform: scale(1.08);
+}
+
+/* ===== SMOOTH SCROLL ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ===== LOADING STATES ===== */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.loading {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(to right, #f0f0f0 4%, #e0e0e0 25%, #f0f0f0 36%);
+  background-size: 1000px 100%;
+}
+
+/* ===== RIPPLE EFFECT ===== */
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:active::after {
+  width: 200px;
+  height: 200px;
+  animation: ripple 0.6s ease-out;
+}
+
+/* ===== CHECKOUT FORM ANIMATIONS ===== */
+.checkout-form .form-group {
+  animation: fadeInUp 0.4s ease-out backwards;
+}
+
+.checkout-form .form-group:nth-child(1) { animation-delay: 0.05s; }
+.checkout-form .form-group:nth-child(2) { animation-delay: 0.1s; }
+.checkout-form .form-group:nth-child(3) { animation-delay: 0.15s; }
+.checkout-form .form-group:nth-child(4) { animation-delay: 0.2s; }
+
+/* ===== ORDER SUMMARY ANIMATION ===== */
+.order-summary {
+  animation: slideInRight 0.5s ease-out;
+}
+
+.order-item {
+  animation: fadeInUp 0.4s ease-out backwards;
+}
+
+.order-item:nth-child(1) { animation-delay: 0.1s; }
+.order-item:nth-child(2) { animation-delay: 0.15s; }
+.order-item:nth-child(3) { animation-delay: 0.2s; }
+
+/* ===== AUTH PAGE ANIMATIONS ===== */
+.auth-card {
+  animation: scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auth-field {
+  animation: fadeInUp 0.4s ease-out backwards;
+}
+
+.auth-field:nth-child(1) { animation-delay: 0.1s; }
+.auth-field:nth-child(2) { animation-delay: 0.15s; }
+.auth-field:nth-child(3) { animation-delay: 0.2s; }
+
+/* ===== REMOVE ANIMATIONS ON MOBILE ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

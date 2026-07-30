@@ -4,9 +4,9 @@ import Footer from '../components/Footer/Footer'
 import AboutUsPage from '../components/Aboutus/Aboutus'
 const Aboutpage = () => {
   return (
-    <div>
+    <div className="page-wrapper">
         <Header/>
-      <AboutUsPage/>
+      <div className="page-content"><AboutUsPage/></div>
       <Footer/>
     </div>
   )

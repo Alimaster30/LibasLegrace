@@ -1,211 +1,77 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../../firebase";
 import "./style.css";
 
-// Create a new context
-const UserContext = React.createContext();
-
 function Login() {
-  const [username, setUsername] = useState("laibabintatahir@gmail.com");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  // The useNavigate hook
+  const [error, setError] = useState("");
   const navigate = useNavigate();
-
-  // The useRef hook
   const inputRef = useRef(null);
 
-  const handleUsername = (e) => {
-    setUsername(e.target.value);
-  };
-
-  const handlePassword = (e) => {
-    setPassword(e.target.value);
-  };
-
-  // The useEffect hook
   useEffect(() => {
     inputRef.current.focus();
   }, []);
 
-  const handleSignIn = (e) => {
+  const handleSignIn = async (e) => {
     e.preventDefault();
-    navigate("/");
+    setError("");
+    
+    // Check if Firebase is configured
+    if (!process.env.REACT_APP_FIREBASE_API_KEY) {
+      // Allow login without Firebase for development
+      localStorage.setItem('user', JSON.stringify({ email }));
+      navigate("/");
+      return;
+    }
+    
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      navigate("/");
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   return (
-    <div className="login-container">
-      <UserContext.Provider value={{ username, password }}>
-        <form className="login-form" onSubmit={handleSignIn}>
-          <h2 className="form-title">Sign in to your account</h2>
-          <div className="input-container">
+    <div className="auth-page">
+      <div className="auth-card">
+        <h1 className="auth-title">Sign In</h1>
+        <p className="auth-subtitle">Welcome back. Enter your credentials to continue.</p>
+        {error && <p style={{color: 'red', fontSize: '12px', marginBottom: '10px'}}>{error}</p>}
+        <form className="auth-form" onSubmit={handleSignIn}>
+          <div className="auth-field">
+            <label>Email</label>
             <input
-
               ref={inputRef}
               type="email"
-              placeholder="Enter email"
-              value={username}
-              onChange={handleUsername}
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
             />
-            
-            <span className="input-highlight"></span>
           </div>
-          <div className="input-container">
+          <div className="auth-field">
+            <label>Password</label>
             <input
               type="password"
-              placeholder="Enter password"
+              placeholder="Enter your password"
               value={password}
-              onChange={handlePassword}
+              onChange={(e) => setPassword(e.target.value)}
+              required
             />
           </div>
-          <button type="submit" className="s-button">
-            Sign in
-          </button>
-          <p className="signup-link">
-            Don't have an account?
-            <Link to="/signup" className="signup-link-text">
-              Sign up
-            </Link>
-          </p>
+          <button type="submit" className="auth-btn">Sign In</button>
         </form>
-      </UserContext.Provider>
+        <p className="auth-switch">
+          Don't have an account?{" "}
+          <Link to="/signup">Create one</Link>
+        </p>
+      </div>
     </div>
   );
 }
 
-export default Login
-
-
-// import { useEffect, useState } from "react";
-// import { Link, useNavigate } from "react-router-dom";
-// import "./style.css";
-
-// function Login() {
-//   const [username, setUsername] = useState("");
-//   const [password, setPassword] = useState("");
-
-//   // The useNavigate hook
-//   const navigate = useNavigate();
-
-
-//  // The useRef hook
-//   const inputRef = useState(null);
-
-//   const handleUsername = (e) => {
-//     setUsername(e.target.value);
-//   };
-
-//   const handlePassword = (e) => {
-//     setPassword(e.target.value);
-//   };
-//  // The useEffect hook
-//   useEffect(() => {
-//     inputRef.current.focus();
-//   }, []);
-
-//   const handleSignIn = (e) => {
-//     e.preventDefault();
-//     navigate("/");
-//   };
-
-//   return (
-//     <div className="login-container">
-//       <form className="login-form" onSubmit={handleSignIn}>
-//         <h2 className="form-title">Sign in to your account</h2>
-//         <div className="input-container">
-//           <input
-//             ref={inputRef}
-//             type="email"
-//             placeholder="Enter email"
-//             value={username}
-//             onChange={handleUsername}
-//           />
-//           <span className="input-highlight"></span>
-//         </div>
-//         <div className="input-container">
-//           <input
-//             type="password"
-//             placeholder="Enter password"
-//             value={password}
-//             onChange={handlePassword}
-//           />
-//         </div>
-//         <button type="submit" className="s-button">
-//           Sign in
-//         </button>
-//         <p className="signup-link">
-//           Don't have an account?
-//           <Link to="/signup" className="signup-link-text">
-//             Sign up
-//           </Link>
-//         </p>
-//       </form>
-//     </div>
-//   );
-// }
-
-// export default Login;
-
-// import { useEffect, useState } from "react";
-// import { Link } from "react-router-dom";
-// import "./style.css";
-
-// function Login() {
-//   const [username, setUsername] = useState("");
-//   const [password, setPassword] = useState("");
-//   const inputRef = useState(null);
-
-//   const handleUsername = (e) => {
-//     setUsername(e.target.value);
-//   };
-
-//   const handlePassword = (e) => {
-//     setPassword(e.target.value);
-//   };
-
-//   useEffect(() => {
-//     inputRef.current.focus();
-//   }, []);
-
-//   return (
-//     <div className="login-container">
-//       <form className="login-form">
-//         <h2 className="form-title">Sign in to your account</h2>
-//         <div className="input-container">
-//           <input
-//             ref={inputRef}
-//             type="email"
-//             placeholder="Enter email"
-//             value={username}
-//             onChange={handleUsername}
-//           />
-//           <span className="input-highlight"></span>
-//         </div>
-//         <div className="input-container">
-//           <input
-//             type="password"
-//             placeholder="Enter password"
-//             value={password}
-//             onChange={handlePassword}
-//           />
-//         </div>
-//         <Link to="/">
-//           <button type="submit" className="s-button">
-//             Sign in
-//           </button>
-//         </Link>
-
-//         <p className="signup-link">
-//           Don't have an account?
-//           <Link to="/signup">
-//             <a href="" className="signup-link-text">
-//               Sign up
-//             </a>
-//           </Link>
-//         </p>
-//       </form>
-//     </div>
-//   );
-// }
-
-// export default Login;
+export default Login;

@@ -4,9 +4,9 @@ import Footer from "../components/Footer/Footer";
 import Hijabs from "../components/Products/Hijabs";
 const Hijabpage = () => {
   return (
-    <div>
+    <div className="page-wrapper">
       <Header />
-      <Hijabs />
+      <div className="page-content"><Hijabs /></div>
       <Footer />
     </div>
   );

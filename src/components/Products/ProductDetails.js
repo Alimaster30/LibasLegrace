@@ -1,28 +1,31 @@
 import React from "react";
 import "./style.css";
 
-//props
-const ProductDetails = ({ product, addToCart }) => {
+const ProductDetails = ({ product, addToCart, onClose }) => {
   const handleAddToCart = () => {
     addToCart(product);
   };
 
   return (
-    <>
-      <br /> <br /> <br />
-      <div className="product-details-container">
+    <div className="product-details-overlay" onClick={onClose}>
+      <div
+        className="product-details-container"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button className="close-details-btn" onClick={onClose}>
+          ✕
+        </button>
         <div className="product-details">
           <div className="product-image">
             <img src={product.image} alt={product.name} />
           </div>
           <div className="product-info">
             <div className="product-description">
-            <br/> <br/>
               <h1 className="breadcrumb">
                 <span style={{ color: "Black" }}>Product Details</span> /{" "}
                 {product.name}
               </h1>
-              <h5 className="price">Regular price: Rs. {product.price}</h5>
+              <h5 className="price">Regular price: £{product.price}</h5>
               <p className="tax-shipping">
                 Tax included. Shipping calculated at checkout.
               </p>
@@ -42,7 +45,6 @@ const ProductDetails = ({ product, addToCart }) => {
                 <p>Chiffon</p>
               </div>
             </div>
-
             <div className="product-actions">
               <button className="add-to-cart-btn" onClick={handleAddToCart}>
                 Add to Cart
@@ -52,7 +54,8 @@ const ProductDetails = ({ product, addToCart }) => {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
+
 export default ProductDetails;

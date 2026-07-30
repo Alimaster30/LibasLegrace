@@ -4,9 +4,9 @@ import Footer from "../components/Footer/Footer";
 import ContactUs from "../components/Contactus/ContactUs";
 const Contactpage = () => {
   return (
-    <div>
+    <div className="page-wrapper">
       <Header />
-      <ContactUs/>
+      <div className="page-content"><ContactUs/></div>
       <Footer />
     </div>
   );

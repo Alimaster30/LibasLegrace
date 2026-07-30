@@ -5,9 +5,9 @@ import Abaya from '../components/Products/Abayas'
 
 const Abayapage = () => {
   return (
-    <div>
+    <div className="page-wrapper">
         <Header/>
-        <Abaya/>
+        <div className="page-content"><Abaya/></div>
         <Footer/>
     </div>
   )

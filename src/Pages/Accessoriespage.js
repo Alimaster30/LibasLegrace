@@ -4,9 +4,9 @@ import Footer from '../components/Footer/Footer'
 import Acessories from '../components/Products/Acessories'
 const Accessoriespage = () => {
   return (
-    <div>
+    <div className="page-wrapper">
         <Header/>
-      <Acessories/>
+      <div className="page-content"><Acessories/></div>
       <Footer/>
     </div>
   )

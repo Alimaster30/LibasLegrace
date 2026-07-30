@@ -7,10 +7,10 @@ const Head = () => {
       <div className='container d_flex'>
         <div className='left row'>
           <i className='fa fa-phone'></i>
-          <label> +92 3365613777</label>
+          <label> 0315-6151821</label>
           <i className='fa fa-envelope'></i>
-          <a href='mailto:laibabintatahir@gmail.com'>
-            <label>laibabintatahir@gmail.com</label>
+          <a href='mailto:thetahiraliofficial@gmail.com'>
+            <label>thetahiraliofficial@gmail.com</label>
           </a>
         </div>
       </div>

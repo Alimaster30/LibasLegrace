@@ -5,9 +5,9 @@ import Homecontent from '../components/Header/Homecontent'
 
 const Home = () => {
   return (
-    <div>
+    <div className="page-wrapper">
         <Header/>
-        <Homecontent/>
+        <div className="page-content"><Homecontent/></div>
         <Footer/>
     </div>
   )

@@ -1,22 +1,116 @@
-.container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
+/* ===== ABOUT PAGE ===== */
+
+.about-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 40px 80px;
+}
+
+/* Hero */
+.about-hero {
+  text-align: center;
+  padding: 60px 0 50px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 50px;
+}
+
+.about-title {
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: #111;
+  margin: 0 0 14px;
+}
+
+.about-intro {
+  font-size: 14px;
+  color: #999;
+  letter-spacing: 1px;
+  margin: 0;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.7;
+}
+
+/* Content Blocks */
+.about-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.about-block {
+  margin-bottom: 45px;
+}
+
+.about-block h2 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #111;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #111;
+}
+
+.about-block p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+  margin: 0 0 15px;
+}
+
+/* Products Grid */
+.about-products-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.about-products-grid span {
+  padding: 8px 20px;
+  border: 1px solid #ddd;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #333;
+  transition: all 0.3s;
+}
+
+.about-products-grid span:hover {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .about-page {
+    padding: 0 15px 50px;
   }
-  
-  h1 {
-    text-align: center;
-    margin-bottom: 20px;
-    font-family: 'Arial Narrow', Arial, sans-serif;
-    font-weight: 800px;
+
+  .about-hero {
+    padding: 40px 0 35px;
+    margin-bottom: 35px;
   }
-  
-  h2 {
-    margin-top: 40px;
+
+  .about-title {
+    font-size: 22px;
+    letter-spacing: 5px;
   }
-  
-  p {
-    line-height: 1.5;
-    margin-bottom: 20px;
+}
+
+@media (max-width: 480px) {
+  .about-title {
+    font-size: 18px;
+    letter-spacing: 3px;
   }
-  
+
+  .about-block h2 {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+}

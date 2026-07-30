@@ -1,11 +1,13 @@
-
 import Header from "../components/Header/Header";
-import SignUp from "../components/login/Signup"
+import Footer from "../components/Footer/Footer";
+import SignUp from "../components/login/Signup";
+
 function SignUpPage() {
   return (
-    <div>
+    <div className="page-wrapper">
       <Header />
-      <SignUp/>
+      <div className="page-content"><SignUp /></div>
+      <Footer />
     </div>
   );
 }
